@@ -1,0 +1,17 @@
+name: FireFlink CI
+
+on:
+  workflow_dispatch:
+
+jobs:
+  trigger-fireflink:
+    runs-on: windows-latest
+
+    steps:
+      - name: Trigger FireFlink Suite
+        shell: cmd
+        run: |
+          curl --location "https://sg-app.fireflink.com/dashboardexecution/optimize/v3/public/cicd/default-machine" ^
+          --header "Content-Type: application/json" ^
+          --header "version: phase_1" ^
+          --data-raw "{\"suiteId\":\"SUITE_33ca9f49-1731-4e01-81ff-8b446f604071\",\"waitConfig\":{\"captureScreenshots\":\"failedSteps\",\"captureVideos\":\"notCapture\",\"delayBetweenSteps\":\"0\",\"delayBetweenStepsUnit\":\"Seconds\",\"explicitWait\":\"20\",\"explicitWaitUnit\":\"Seconds\",\"implicitWait\":\"20\",\"implicitWaitUnit\":\"Seconds\",\"terminateScriptIfTakesMoreTime\":\"30\",\"terminateScriptUnit\":\"Minutes\",\"terminateSuiteIfTakesMoreTime\":\"12\",\"terminateSuiteUnit\":\"Hours\"},\"licenseId\":\"LIC2026980\",\"accessToken\":\"eyJhbGciOiJSUzI1NiIsInR5cCIgOiAiSldUIiwia2lkIiA6ICJwcThXZHo4VEFQS0UtbjQ5YUItME5ZSGpJUHQyWVBGVlhzYW1rT25GRERnIn0.eyJleHAiOjE3ODQ2MzI3NjksImlhdCI6MTc4NDU0NjM2OSwianRpIjoib25ydG5hOjMyODk2ZGUyLWYxNzctNDc1Mi1iOGY1LTRlM2JhYWZlYjQ4OCIsImlzcyI6Imh0dHBzOi8vc2ctYXBwLmZpcmVmbGluay5jb206MzAxMDEvcmVhbG1zL0ZpcmVGbGluayIsInN1YiI6ImY6ODg5MjliMDAtNzNiOC00NzRmLWJiYmMtZGIyZTFhM2UwNzk4Om1haGFkZXYuYUBmaXJlZmxpbmsuY29tIiwidHlwIjoiQmVhcmVyIiwiYXpwIjoidGFyZ2V0LWNsaWVudCIsInNpZCI6ImVlMWVkZTY0LWJjZWYtNDhkYS04ZmJjLTlmMmMwOTY3YzczNSIsImFjciI6IjEiLCJhbGxvd2VkLW9yaWdpbnMiOlsiKiJdLCJyZWFsbV9hY2Nlc3MiOnsicm9sZXMiOlsib2ZmbGluZV9hY2Nlc3MiLCJ1bWFfYXV0aG9yaXphdGlvbiJdfSwic2NvcGUiOiJwcm9maWxlIGVtYWlsIiwiY3VycmVudExpY2Vuc2VJZCI6IkxJQzIwMjY5ODAiLCJlbWFpbF92ZXJpZmllZCI6ZmFsc2UsImN1cnJlbnRQcml2aWxlZ2UiOiJBZG1pbiIsImZ1bGxOYW1lIjoiTWFoYWRldiIsImFjdGl2YXRpb25TdGF0dXMiOiJBQ1RJVkUiLCJwcml2aWxlZ2UiOiJBZG1pbiIsImxpY2Vuc2VOYW1lIjoiRmlyZUZsaW5rIC0gTElDMjAyNjk4MCIsInByZWZlcnJlZF91c2VybmFtZSI6Ik1haGFkZXYiLCJ1c2VyTmFtZSI6Im1haGFkZXYuYUBmaXJlZmxpbmsuY29tIiwiYmlsbGluZ0N5Y2xlIjoiUXVhcnRlcmx5IiwiaWQiOiJVU1IyMDE1MDA3NSIsImxpY2Vuc2VJZCI6IkxJQzIwMjY5ODAiLCJlbWFpbCI6Im1haGFkZXYuYUBmaXJlZmxpbmsuY29tIn0.QqAmo-TGCyD7C6ebkBhlD3n40ja954MdKkIzSj8YzZWtavbGcSTGmF6t-tgLtNkm1qiexc3tNa0gTFBCzRqcjDof3EwLUO2sQzr3IwsRifEIHbVWXFyjZhkbT-1cKGAo3ZAtlCDxknyzMPsM-FwnSkixdNb6vDBhhG_sNPEpYsfrFPxyx5jU5l7iMA5UAZfgwEEybhrNQvAvC3ZXzMhhEOtAGVa4ZYH56Acie14yfxz97Ni7XYtDS7odJlGdGFysV_XTPQvWlkyEfh3QEDCMdiCyJzf7LgPIXY-4KeYHHPAMwsVqVs2zFJKqtTT30D2nGc_JwQe50xXxreaw5gycOw\",\"projectId\":\"PJT1001\"}"
